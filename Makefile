@@ -10,10 +10,10 @@ test:
 	go test -race ./...
 
 vet:
-	go vet -tags='integration test' ./...
+	go vet -tags='integration test sqlite' ./...
 
 integration:
 	DOCKER_EXTENDED_INTEGRATION=1 go test -race -tags=integration -timeout=15m -v ./backend/dockerextended
 
 server-integration:
-	DOCKER_EXTENDED_INTEGRATION=1 go test -race -tags='integration test' -run TestMatchingServerAndAgent -timeout=15m -v ./backend/dockerextended
+	DOCKER_EXTENDED_INTEGRATION=1 go test -race -tags='integration test sqlite' -run TestMatchingServerAndAgent -timeout=15m -v ./backend/dockerextended
